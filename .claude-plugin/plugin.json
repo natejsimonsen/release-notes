@@ -1,0 +1,7 @@
+{
+  "name": "release-notes",
+  "version": "0.1.0",
+  "description": "Record a What's-new video tour of shipped features, with an interactive player, optional music bed, and a measured audio polish loop",
+  "author": { "name": "Nate Simonsen" },
+  "license": "MIT"
+}

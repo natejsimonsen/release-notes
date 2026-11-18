@@ -1,0 +1,32 @@
+{
+  "title": "What's new in Example since March 3",
+  "heading_html": "What's new in <b>Example</b>",
+  "host": "app.example.com",
+  "chapters": [
+    {
+      "key": "reader", "title": "New docs reader", "subtitle": "Before and after", "tag": "Changed",
+      "clip": "clips/reader.mp4", "url": "/docs/…",
+      "notes": [[0.2, "Before: the classic reader"], [5.9, "Now: the new reader"], [12.8, "Prefer the old one? Switch it off in Settings"]],
+      "bar": [[12.8, "/settings"]],
+      "clicks": [13.37, 14.77, 16.43]
+    },
+    {
+      "key": "star", "title": "Star documents", "subtitle": "From the table or the document", "tag": "New",
+      "clip": "clips/star.mp4", "url": "/docs/f/demo",
+      "notes": [[0.3, "Star a document from the table"], [4.05, "Or star it from the document page"], [7.79, "Find them all under Starred"]],
+      "bar": [[4.05, "/docs/d/…"], [9.39, "/docs/starred"]],
+      "clicks": [1.13, 4.33, 5.5, 8.57, 11.17]
+    }
+  ],
+  "also_heading": "Also new since March 3",
+  "also_intro": "Smaller changes that didn't get a clip.",
+  "also": [
+    { "title": "Edit in place.", "text": "Edit markdown and HTML documents right in the page." },
+    { "title": "Link previews.", "text": "Paste a link in chat and it unfurls." }
+  ],
+  "audio": {
+    "motif_intervals": [5, 3, -1],
+    "motif_name": "chorus hook",
+    "reference_wav": null
+  }
+}

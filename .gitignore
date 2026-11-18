@@ -1,0 +1,7 @@
+.release-notes/
+node_modules/
+__pycache__/
+.DS_Store
+*.wav
+*.mp3
+*.mp4

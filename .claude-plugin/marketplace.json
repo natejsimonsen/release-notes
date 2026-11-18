@@ -1,0 +1,6 @@
+{
+  "name": "release-notes",
+  "owner": { "name": "natejsimonsen" },
+  "description": "Release-notes video tour skills for Claude Code",
+  "plugins": [{ "name": "release-notes", "source": "./" }]
+}

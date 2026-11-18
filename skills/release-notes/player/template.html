@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+  :root { color-scheme: light;
+    --bg: #eef1f5; --surface: #ffffff; --surface2: #eef2f6; --text: #111922; --muted: #4a5663;
+    --border: #d3dbe4; --shadow: #11192230; --accent: #087a3f; --accent-soft: #dff3e8; --on-accent: #ffffff;
+    --stage: #0d1117; --veil: #0d1117d9; --stage-text: #eaf0f6; --stage-muted: #a3b1c2; --stage-accent: #3ddc84; --stage-on: #06120b; }
+  html[data-doc-theme="dark"] { color-scheme: dark;
+    --bg: #080c11; --surface: #131b25; --surface2: #1c2735; --text: #eaf0f6; --muted: #94a3b5;
+    --border: #2a3748; --shadow: #00000080; --accent: #3ddc84; --accent-soft: #143424; --on-accent: #06120b; }
+  @media (prefers-color-scheme: dark) { html:not([data-doc-theme]) { color-scheme: dark;
+    --bg: #080c11; --surface: #131b25; --surface2: #1c2735; --text: #eaf0f6; --muted: #94a3b5;
+    --border: #2a3748; --shadow: #00000080; --accent: #3ddc84; --accent-soft: #143424; --on-accent: #06120b; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: Poppins, system-ui, -apple-system, "Segoe UI", sans-serif; padding: 20px; }
+  button { font: inherit; cursor: pointer; color: inherit; }
+  .page { max-width: 1560px; margin: 0 auto; }
+  header { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 4px 0 28px; }
+  header h1 { font-size: clamp(22px, 3vw, 30px); font-weight: 800; margin: 0; }
+  header h1 b { color: var(--accent); }
+  header .sub { color: var(--muted); font-size: 14px; flex: 1; min-width: 200px; }
+  .pill { border: 1px solid var(--border); background: var(--surface); border-radius: 999px; padding: 8px 16px; font-size: 14px; font-weight: 500; }
+  .pill:hover { border-color: var(--accent); }
+  .pill.main { background: var(--accent); color: var(--on-accent); border-color: var(--accent); font-weight: 600; }
+  .grid { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 20px; align-items: stretch; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } .browser { max-width: none; } .chrome { padding: 5px 10px; } .chrome i { width: 8px; height: 8px; } .url { font-size: 11px; padding: 2px 10px; } body { padding: 12px; } }
+
+  nav { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 8px; box-shadow: 0 24px 60px var(--shadow); }
+  nav h2 { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 8px 10px 6px; font-weight: 600; }
+  nav { display: flex; flex-direction: column; } #toc { flex: 1; display: flex; flex-direction: column; }
+  .item { flex: 1; max-height: 92px; align-content: center; display: grid; grid-template-columns: 26px 1fr auto; gap: 8px; align-items: start; width: 100%; text-align: left; border: 0; background: none; border-radius: 10px; padding: 8px 10px; }
+  .item:hover { background: var(--surface2); }
+  .item.sel { background: var(--accent-soft); box-shadow: inset 3px 0 0 var(--accent); }
+  .item .n { font-size: 12px; font-weight: 600; color: var(--muted); padding-top: 2px; font-variant-numeric: tabular-nums; }
+  .item.seen .n { color: var(--accent); }
+  .item b { display: block; font-size: 14px; font-weight: 600; line-height: 1.3; }
+  .item span { display: block; font-size: 12px; color: var(--muted); line-height: 1.35; }
+  .tag { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; border: 1px solid var(--muted); border-radius: 99px; padding: 1px 7px; color: var(--muted); white-space: nowrap; margin-top: 2px; }
+  .tag.new { color: var(--accent); border-color: var(--accent); }
+  .also { margin: 4px 10px 8px; padding: 0 0 0 16px; font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+
+  .browser { max-width: calc((100vh - 150px) * 1.6); background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; box-shadow: 0 24px 60px var(--shadow); }
+  .chrome { display: flex; align-items: center; gap: 7px; padding: 8px 12px; background: var(--surface2); border-bottom: 1px solid var(--border); }
+  .chrome i { width: 11px; height: 11px; border-radius: 50%; background: var(--muted); opacity: .45; flex: none; }
+  .url { flex: 1; margin-left: 10px; background: var(--surface); border: 1px solid var(--border); border-radius: 99px; padding: 3px 14px; color: var(--muted); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .url b { color: var(--text); font-weight: 500; }
+  .stage { position: relative; aspect-ratio: 16 / 10; background: var(--stage); container-type: inline-size; }
+  video { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .veil { position: absolute; inset: 0; background: var(--veil); color: var(--stage-text); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 6%; gap: 10px; transition: opacity .35s; }
+  .veil.off { opacity: 0; pointer-events: none; }
+  .veil .k { font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--stage-accent); }
+  .veil h3 { margin: 0; font-size: clamp(24px, 3.6vw, 44px); font-weight: 800; line-height: 1.1; }
+  .veil p { margin: 0; max-width: 560px; color: var(--stage-muted); font-size: clamp(13px, 1.4vw, 16px); }
+  .veil .btns { display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap; justify-content: center; }
+  .veil .go { border: 0; background: var(--stage-accent); color: var(--stage-on); font-weight: 600; font-size: 16px; padding: 11px 24px; border-radius: 999px; }
+  .veil .alt { border: 1px solid var(--stage-muted); background: none; color: var(--stage-text); font-size: 14px; padding: 10px 18px; border-radius: 999px; }
+  .veil .nums { display: flex; gap: clamp(18px, 4vw, 54px); }
+  .veil .nums b { display: block; font-size: clamp(24px, 3.8vw, 46px); font-weight: 800; }
+  .veil .nums span { color: var(--stage-muted); font-size: 13px; }
+  .cd { width: 160px; height: 4px; border-radius: 2px; background: var(--stage-muted); overflow: hidden; margin-top: 8px; }
+  .cd i { display: block; height: 100%; background: var(--stage-accent); transform-origin: 0 50%; animation: cd var(--card, 2.9s) linear forwards; }
+  @keyframes cd { from { transform: scaleX(0); } }
+  .ov { position: absolute; left: 50%; bottom: 5%; transform: translateX(-50%); width: max-content; max-width: 92%; background: var(--stage-accent); color: var(--stage-on); border-radius: .6em; padding: .5em 1.1em; font-size: clamp(13px, 2.7cqw, 34px); line-height: 1.2; font-weight: 700; text-align: center; pointer-events: none; box-shadow: 0 .4em 1.6em var(--shadow), 0 0 0 .18em var(--stage); }
+  .ov.pop { animation: pop .45s cubic-bezier(.2, 1.4, .4, 1) both; }
+  @keyframes pop { from { opacity: 0; transform: translateX(-50%) translateY(.8em) scale(.92); } }
+  .ov:empty { display: none; }
+  .ctl { display: flex; align-items: center; gap: 10px; padding: 6px 12px; background: var(--surface2); border-top: 1px solid var(--border); }
+  .ctl button { border: 0; background: none; width: 32px; height: 32px; border-radius: 8px; display: grid; place-items: center; flex: none; }
+  .ctl button:hover { background: var(--surface); }
+  .ctl svg { width: 18px; height: 18px; fill: currentColor; }
+  .track { position: relative; flex: 1; height: 44px; cursor: pointer; touch-action: none; border-radius: 4px; }
+  .track:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .seg { position: absolute; top: 14px; height: 6px; margin-top: -3px; border-radius: 3px; background: var(--border); overflow: hidden; transition: height .12s, margin .12s; }
+  .track:hover .seg, .track.drag .seg { height: 8px; margin-top: -4px; }
+  .chap { position: absolute; top: 26px; font-size: 11px; line-height: 16px; font-weight: 500; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 4px; }
+  .chap.cur { color: var(--text); font-weight: 600; }
+  .chap:hover { color: var(--accent); }
+  @media (max-width: 900px) { .track { height: 28px; } .seg, .mk, .thumb { top: 50% !important; } .chap { display: none; } }
+  .fill { position: absolute; top: 0; bottom: 0; left: 0; width: 0; background: var(--accent); }
+  .mk { position: absolute; top: 14px; width: 4px; height: 14px; margin: -7px 0 0 -2px; border-radius: 2px; background: var(--muted); }
+  .mk.past { background: var(--on-accent); }
+  .thumb { position: absolute; top: 14px; z-index: 1; left: 0; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px var(--surface2); }
+  .tip { position: absolute; bottom: calc(100% - 6px); z-index: 2; transform: translateX(-50%); margin-bottom: 6px; background: var(--text); color: var(--bg); font-size: 12px; font-weight: 500; padding: 4px 8px; border-radius: 6px; white-space: nowrap; pointer-events: none; max-width: 60vw; overflow: hidden; text-overflow: ellipsis; }
+  .tip[hidden] { display: none; }
+  .time { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .hint { font-size: 12px; color: var(--muted); margin: 8px 4px 0; }
+  .hint kbd { font: inherit; font-size: 11px; border: 1px solid var(--border); border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; background: var(--surface); }
+  .more { margin-top: 28px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px 22px; box-shadow: 0 24px 60px var(--shadow); }
+  .more h2 { font-size: 18px; font-weight: 800; margin: 0 0 4px; }
+  .more > p { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
+  .more ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px 24px; }
+  .more li { font-size: 14px; line-height: 1.45; padding-left: 14px; position: relative; }
+  .more li::before { content: ''; position: absolute; left: 0; top: .55em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  .more li b { font-weight: 600; }
+  .more li span { color: var(--muted); }
+  .now { display: flex; gap: 12px; align-items: baseline; padding: 12px 4px 0; flex-wrap: wrap; }
+  .now b { font-size: 22px; font-weight: 800; }
+  .now span { color: var(--muted); font-size: 15px; }
+  .foot { font-size: 12px; color: var(--muted); margin-top: 14px; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <h1>__HEADING__</h1>
+  </header>
+  <div class="grid">
+    <nav>
+      <h2>Contents</h2>
+      <div id="toc"></div>
+    </nav>
+    <div>
+      <div class="browser">
+        <div class="chrome"><i></i><i></i><i></i><div class="url"><span id="host">__HOST__</span><b id="url"></b></div></div>
+        <div class="stage">
+          <video id="v" muted playsinline preload="auto" aria-label="Screen recording"></video>
+          <div class="ov" id="ov"></div>
+          <div class="veil" id="veil"></div>
+        </div>
+        <div class="ctl">
+          <button id="pp" aria-label="Pause"></button>
+          <div class="track" id="track" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0">
+            <div id="segs"></div>
+            <div class="thumb" id="thumb"></div>
+            <div class="tip" id="tip" hidden></div>
+          </div>
+          <span class="time" id="time">0:00 / 0:00</span>
+          <button id="rp" aria-label="Replay this feature" title="Replay this feature"><svg viewBox="0 0 24 24"><path d="M12 5V1L7 6l5 5V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/></svg></button>
+        </div>
+      </div>
+      <p class="hint">One bar for the whole tour. Drag it to replay any part, or click a chapter name to jump to it. The marks are where each caption starts. <kbd>Space</kbd> pause · <kbd>J</kbd> <kbd>L</kbd> back or ahead 3s · <kbd>←</kbd> <kbd>→</kbd> previous or next chapter</p>
+    </div>
+  </div>
+__ALSO__
+</div>
+
+<script>
+const CLIPS = __CLIPS__;
+(() => {
+  const $ = (s) => document.querySelector(s);
+  const S = __CHAPTERS__;
+  const HOST = __HOST_JSON__;
+  const urls = {};
+  for (const k in CLIPS) { const b = atob(CLIPS[k]), a = new Uint8Array(b.length); for (let n = 0; n < b.length; n++) a[n] = b.charCodeAt(n); urls[k] = URL.createObjectURL(new Blob([a], { type: 'video/mp4' })); }
+  const v = $('#v'), veil = $('#veil'), toc = $('#toc');
+  const RATE = 1;
+  let i = 0, timer;
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  S.forEach((s, k) => {
+    const b = el('button', 'item'); b.append(el('div', 'n', String(k + 1).padStart(2, '0')));
+    const mid = el('div'); mid.append(el('b', '', s.h), el('span', '', s.s)); b.append(mid, el('div', 'tag' + (s.tag === 'New' ? ' new' : ''), s.tag));
+    b.onclick = () => show(k); toc.append(b);
+  });
+  const track = $('#track'), segs = $('#segs'), thumb = $('#thumb'), tip = $('#tip'), pp = $('#pp');
+  const ICON_PLAY = '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>', ICON_PAUSE = '<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>';
+  const fmt = (t) => { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); };
+  // Clip lengths, so the whole bar can be drawn before any clip loads. Corrected from each clip's metadata as it plays.
+  const D = __DURATIONS__;
+  const GAP = 0.4; // percent of the bar between chapters
+  let starts = [], total = 0, fills = [], chaps = [], marks = [];
+  let dragging = false, wasPlaying = false, pending = null, autoplay = true;
+  function layout() {
+    starts = []; total = 0; S.forEach((c) => { starts.push(total); total += D[c.c]; });
+    const room = 100 - GAP * (S.length - 1);
+    segs.textContent = ''; fills = []; chaps = []; marks = [];
+    S.forEach((c, k) => {
+      const left = room * starts[k] / total + GAP * k, width = room * D[c.c] / total;
+      const seg = el('div', 'seg'); seg.style.left = left + '%'; seg.style.width = width + '%';
+      const f = el('div', 'fill'); seg.append(f); fills.push(f);
+      const ch = el('div', 'chap', c.h); ch.style.left = left + '%'; ch.style.width = width + '%'; ch.title = c.h; ch.dataset.k = k; chaps.push(ch);
+      segs.append(seg, ch);
+      (c.notes || []).forEach(([at, text]) => {
+        if (at < 1) return;
+        const m = el('div', 'mk'); m.style.left = (left + width * at / D[c.c]) + '%'; m.title = text; m.dataset.g = starts[k] + at; segs.append(m); marks.push(m);
+      });
+    });
+    track.setAttribute('aria-valuemax', total.toFixed(1));
+  }
+  layout();
+  // Bar position (0-1) <-> tour time, skipping the gaps between chapters.
+  const room = () => 100 - GAP * (S.length - 1);
+  function posOf(g) { let k = S.length - 1; while (k > 0 && g < starts[k]) k--; return (room() * g / total + GAP * k) / 100; }
+  function timeAt(frac) {
+    const pct = frac * 100;
+    for (let k = S.length - 1; k >= 0; k--) {
+      const left = room() * starts[k] / total + GAP * k;
+      if (pct >= left || k === 0) return Math.min(starts[k] + D[S[k].c], starts[k] + Math.max(0, (pct - left) / room() * total));
+    }
+    return 0;
+  }
+  const chapterOf = (g) => { let k = S.length - 1; while (k > 0 && g < starts[k]) k--; return k; };
+  const fracFromX = (x) => { const r = track.getBoundingClientRect(); return Math.max(0, Math.min(1, (x - r.left) / r.width)); };
+  const globalNow = () => starts[i] + (pending != null ? pending : v.currentTime);
+  // Jump anywhere in the tour. The very end of the last clip is avoided so 'ended' doesn't fire mid-drag.
+  function seek(g, play) {
+    g = Math.max(0, Math.min(total - 0.05, g));
+    const k = chapterOf(g), t = Math.min(D[S[k].c] - 0.05, g - starts[k]);
+    if (k !== i) show(k, t, play); else if (pending != null) pending = t; else v.currentTime = t;
+  }
+  const noteAt = (k, t) => { let n = ''; (S[k].notes || []).forEach(([at, text]) => { if (t >= at) n = text; }); return n; };
+  function showTip(x) {
+    const g = timeAt(fracFromX(x)), k = chapterOf(g), r = track.getBoundingClientRect(), n = noteAt(k, g - starts[k]);
+    tip.textContent = fmt(g) + ' · ' + S[k].h + (n ? ': ' + n : '');
+    tip.style.left = Math.max(90, Math.min(r.width - 90, x - r.left)) + 'px'; tip.hidden = false;
+  }
+  track.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    if (e.target.classList.contains('chap')) { show(+e.target.dataset.k); return; }
+    dragging = true; wasPlaying = !v.paused || (pending != null && autoplay); track.classList.add('drag'); v.pause(); track.setPointerCapture(e.pointerId);
+    seek(timeAt(fracFromX(e.clientX)), false); showTip(e.clientX);
+  });
+  track.addEventListener('pointermove', (e) => { if (dragging) seek(timeAt(fracFromX(e.clientX)), false); showTip(e.clientX); });
+  const release = () => { if (!dragging) return; dragging = false; track.classList.remove('drag'); tip.hidden = true; if (wasPlaying) v.play().catch(() => {}); };
+  track.addEventListener('pointerup', release); track.addEventListener('pointercancel', release);
+  track.addEventListener('pointerleave', () => { if (!dragging) tip.hidden = true; });
+  track.addEventListener('keydown', (e) => {
+    // After a mouse drag the bar keeps focus; arrows should still switch chapters then.
+    if (!track.matches(':focus-visible')) return;
+    const step = { ArrowLeft: -2, ArrowDown: -2, ArrowRight: 2, ArrowUp: 2 }[e.key];
+    if (step) { e.preventDefault(); e.stopPropagation(); seek(globalNow() + step, !v.paused); }
+    if (e.key === 'Home') { e.preventDefault(); e.stopPropagation(); seek(0, !v.paused); }
+    if (e.key === 'End') { e.preventDefault(); e.stopPropagation(); seek(total, !v.paused); }
+  });
+  $('#rp').onclick = () => show(i);
+  function show(k, at = 0, play = true) {
+    clearTimeout(timer); i = (k + S.length) % S.length; const s = S[i];
+    [...toc.children].forEach((b, n) => b.classList.toggle('sel', n === i));
+    chaps.forEach((c, n) => c.classList.toggle('cur', n === i));
+    if (!dragging) tip.hidden = true;
+    veil.classList.add('off');
+    pending = at; autoplay = play;
+    v.src = urls[s.c]; v.playbackRate = RATE;
+  }
+  v.addEventListener('loadedmetadata', () => {
+    const c = S[i].c;
+    if (v.duration && Math.abs(v.duration - D[c]) > 0.02) { D[c] = v.duration; layout(); chaps.forEach((ch, n) => ch.classList.toggle('cur', n === i)); }
+    if (pending) v.currentTime = pending;
+    pending = null;
+    if (autoplay) v.play().catch(() => {});
+  });
+  v.onloadeddata = () => { v.playbackRate = RATE; };
+  function done() { toc.children[i].classList.add('seen'); if (i < S.length - 1) show(i + 1); else v.pause(); }
+  v.onended = () => { if (!dragging) done(); };
+  (function tick() {
+    const s = S[i], t = pending != null ? pending : v.currentTime;
+    let note = ''; (s.notes || []).forEach(([at, text]) => { if (t >= at) note = text; });
+    if ($('#ov').textContent !== note) { const o = $('#ov'); o.textContent = note; o.classList.remove('pop'); void o.offsetWidth; o.classList.add('pop'); }
+    let bar = s.url; (s.bar || []).forEach(([at, text]) => { if (t >= at) bar = text; });
+    const host = bar[0] === '~' ? bar.slice(1) : HOST, path = bar[0] === '~' ? '' : bar;
+    if ($('#host').textContent !== host) $('#host').textContent = host;
+    if ($('#url').textContent !== path) $('#url').textContent = path;
+    const g = starts[i] + t;
+    fills.forEach((f, n) => { f.style.width = n < i ? '100%' : n > i ? '0' : Math.min(100, 100 * t / D[s.c]) + '%'; });
+    thumb.style.left = (100 * posOf(g)) + '%';
+    marks.forEach((m) => m.classList.toggle('past', g >= +m.dataset.g));
+    const label = fmt(g) + ' / ' + fmt(total);
+    if ($('#time').textContent !== label) { $('#time').textContent = label; track.setAttribute('aria-valuenow', g.toFixed(1)); track.setAttribute('aria-valuetext', label + ', ' + s.h); }
+    const paused = v.paused && !dragging && !(pending != null && autoplay);
+    if (pp.dataset.state !== String(paused)) { pp.dataset.state = String(paused); pp.innerHTML = paused ? ICON_PLAY : ICON_PAUSE; pp.setAttribute('aria-label', paused ? 'Play' : 'Pause'); }
+    requestAnimationFrame(tick);
+  })();
+  const toggle = () => {
+    if (v.paused) { if (v.ended && i === S.length - 1) { show(0); return; } v.playbackRate = RATE; v.play(); }
+    else { clearTimeout(timer); v.pause(); }
+  };
+  v.onclick = toggle; pp.onclick = toggle;
+  addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); show(i + 1); }
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); show(i - 1); }
+    if (e.key === ' ') { e.preventDefault(); toggle(); }
+    if (e.key === 'j' || e.key === 'J') seek(globalNow() - 3, !v.paused);
+    if (e.key === 'l' || e.key === 'L') seek(globalNow() + 3, !v.paused);
+  });
+  veil.classList.add('off'); show(0);
+})();
+</script>
+</body>
+</html>
