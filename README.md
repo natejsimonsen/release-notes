@@ -14,8 +14,12 @@ runs on its own; you start it with `/release-notes`.
 As a plugin, in a Claude Code session:
 
 ```
-/plugin install release-notes --marketplace natejsimonsen/release-notes
+/plugin marketplace add natejsimonsen/release-notes
+/plugin install release-notes@release-notes
 ```
+
+Or from a terminal: `claude plugin marketplace add natejsimonsen/release-notes`, then
+`claude plugin install release-notes@release-notes`.
 
 Or as a plain skill:
 
